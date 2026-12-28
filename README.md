@@ -2,7 +2,7 @@
 
 A 3D browser game of the traditional Malay five-stones game.
 
-**Play it:** https://salurrr.github.io/batu-seremban/ (single player; Online mode needs the game server, see below)
+**Play it:** https://salurrr.github.io/batu-seremban/ (Online rooms run on https://batu-seremban-zldn.onrender.com, free plan: the first visitor after 15 idle minutes waits ~1 minute while it wakes up)
 
 Update the live page after a change: `npm run deploy`
 
