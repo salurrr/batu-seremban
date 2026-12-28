@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-gift/
+dist-pages/
+share/
+.DS_Store
+*.log
+.env*
+# course documents stay private
+*.pdf
