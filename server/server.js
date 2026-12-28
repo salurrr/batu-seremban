@@ -110,6 +110,11 @@ const server = http.createServer((req, res) => {
     res.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
   }
+  // "Are you awake?" for the game on another site (GitHub Pages), so open to any origin
+  if ((req.url || '').split('?')[0] === '/health') {
+    res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' }).end('ok');
+    return;
+  }
   const file = fileFor(req.url || '/');
   if (!file) {
     res.writeHead(400).end('Bad request');
@@ -353,7 +358,9 @@ server.on('upgrade', (req, socket, head) => {
   const pathname = (req.url || '').split('?')[0];
   // Through cloudflared the real visitor address is in CF-Connecting-IP; we only
   // listen on 127.0.0.1, so that header can only have come from the tunnel.
-  const ip = String(req.headers['cf-connecting-ip'] || req.socket.remoteAddress || '?');
+  // On a host behind a proxy (Render: TRUST_PROXY=1) it is the first X-Forwarded-For entry.
+  const fwd = process.env.TRUST_PROXY ? String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() : '';
+  const ip = String(fwd || req.headers['cf-connecting-ip'] || req.socket.remoteAddress || '?');
   if (pathname !== '/ws' || wss.clients.size >= MAX_CLIENTS || (perIp.get(ip) || 0) >= MAX_PER_IP) {
     socket.write('HTTP/1.1 503 Service Unavailable\r\n\r\n');
     socket.destroy();

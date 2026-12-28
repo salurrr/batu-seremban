@@ -911,7 +911,7 @@ const SCREENS = {
         <input data-field="code" data-enter="[data-action=joinRoom]" maxlength="4" placeholder="CODE" class="code-input" />
         <button data-action="joinRoom" ${o.busy ? 'disabled' : ''}>Join</button>
       </div>
-      ${o.busy ? '<p class="center muted">Connecting…</p>' : ''}
+      ${o.busy ? `<p class="center muted">${o.net.remote ? 'Connecting… (the first time can take up to a minute while the server wakes up)' : 'Connecting…'}</p>` : ''}
       ${o.error ? `<div class="callout">${esc(o.error)}</div>` : ''}
       ${backBtn('modeSelect')}
     </div>`;

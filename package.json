@@ -13,7 +13,7 @@
     "online": "node scripts/online.mjs",
     "build:gift": "VITE_GIFT_TOKENS=9000 vite build --base ./ --outDir dist-gift --emptyOutDir",
     "build:share": "npm run build:gift --silent && node scripts/build-share.mjs",
-    "build:pages": "VITE_NO_ONLINE=1 vite build --base ./ --outDir dist-pages --emptyOutDir",
+    "build:pages": "vite build --mode pages --base ./ --outDir dist-pages --emptyOutDir",
     "deploy": "sh scripts/deploy-pages.sh"
   },
   "dependencies": {

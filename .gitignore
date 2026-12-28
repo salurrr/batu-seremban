@@ -8,3 +8,4 @@ share/
 .env*
 # course documents stay private
 *.pdf
+!.env.pages

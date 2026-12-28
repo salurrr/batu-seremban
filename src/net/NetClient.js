@@ -20,13 +20,37 @@ export class NetClient {
     return `${secure ? 'wss' : 'ws'}://${location.host}/ws`;
   }
 
+  /** A separate server (set at build time), e.g. on Render: it may be asleep. */
+  get remote() {
+    const env = typeof import.meta !== 'undefined' ? import.meta.env : undefined;
+    return !!env?.VITE_SERVER_URL;
+  }
+
+  /**
+   * Free hosts put an idle server to sleep; the first request wakes it, which
+   * can take up to a minute. Knock on its web address until it answers.
+   */
+  async wake(limitMs = 90000) {
+    const http = this.url.replace(/^ws/, 'http').replace(/\/ws$/, '/health');
+    const end = Date.now() + limitMs;
+    while (Date.now() < end) {
+      try {
+        const res = await fetch(http, { cache: 'no-store' });
+        if (res.ok) return;
+      } catch { /* still starting */ }
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+    throw new Error('server asleep');
+  }
+
   get connected() {
     return this.ws?.readyState === WebSocket.OPEN;
   }
 
   /** Connect (once). Resolves when the server has said hello. */
-  connect(timeoutMs = 5000) {
-    if (this.connected && this.myId) return Promise.resolve();
+  async connect(timeoutMs = 10000) {
+    if (this.connected && this.myId) return;
+    if (this.remote) await this.wake();
     return new Promise((resolve, reject) => {
       const ws = new WebSocket(this.url);
       this.ws = ws;

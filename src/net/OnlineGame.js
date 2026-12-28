@@ -143,7 +143,9 @@ export class OnlineGame {
       await this.net.connect();
       return true;
     } catch {
-      this._showError(`Can't reach the game server at ${this.net.url}. Is it running? (npm run server)`);
+      this._showError(this.net.remote
+        ? "Can't reach the online server right now. Please try again in a minute."
+        : `Can't reach the game server at ${this.net.url}. Is it running? (npm run server)`);
       return false;
     } finally {
       this.busy = false;
