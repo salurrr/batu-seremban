@@ -1,3 +1,11 @@
+# Batu Seremban
+
+A 3D browser game of the traditional Malay five-stones game.
+
+**Play it:** https://salurrr.github.io/batu-seremban/ (single player; Online mode needs the game server, see below)
+
+Update the live page after a change: `npm run deploy`
+
 
 ## Online multiplayer
 
