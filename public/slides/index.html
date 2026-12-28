@@ -179,11 +179,14 @@ section .cards > div:nth-child(5) { animation-delay: 0.4s; }
 <aside>The game itself is static files on GitHub Pages. The online rooms live on a small Node.js server on Render’s free plan; it sleeps when idle, so the first player may wait up to a minute.</aside>
 </section>
 
-<section id="demo" class="dark">
+<section id="demo" class="dark" style="justify-content:center">
 <p class="eyebrow">Live demo</p>
-<h2 style="margin-bottom:32px">Batu Seremban 3D, running live</h2>
-<iframe src="../" title="Batu Seremban game" allow="fullscreen; autoplay" style="position:absolute;left:128px;top:300px;width:1664px;height:680px;border:0;border-radius:24px;background:#000"></iframe>
-<aside>The real game running inside the slide.</aside>
+<h2>Play it in your browser</h2>
+<div style="align-self:flex-start;background:#F2B84B;border-radius:28px;padding:40px 56px;box-sizing:border-box">
+<p style="font-family:'Lilita One','Trebuchet MS',sans-serif;font-size:72px;line-height:1.1;color:#2B1A10;white-space:nowrap"><a href="https://salurrr.github.io/batu-seremban/" style="color:#2B1A10;text-decoration:none">salurrr.github.io/batu-seremban</a></p>
+</div>
+<p class="lead" style="margin-top:48px">Opens on a laptop or phone, no install. Online rooms included.</p>
+<aside>Open the link and play a round of Buah Satu: click to leave the title tour, then Play, Classic.</aside>
 </section>
 <section id="close" class="accent" style="justify-content:center">
 <p class="eyebrow">Play it now</p>
@@ -223,7 +226,7 @@ document.getElementById('full').onclick = () => document.documentElement.request
 let x0 = null;
 addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
 addEventListener('touchend', (e) => {
-  if (x0 === null || slides[i].id === 'demo') return;
+  if (x0 === null) return;
   const dx = e.changedTouches[0].clientX - x0; x0 = null;
   if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
 });
